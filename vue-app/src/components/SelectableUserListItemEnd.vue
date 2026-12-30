@@ -8,7 +8,7 @@ const props = defineProps({
     selected: Boolean
 });
 
-const emit = defineEmits(['select'])
+defineEmits(['select'])
 const birthdateFormatted = computed(() => {
     return new Date(props.user.birthdate).toLocaleDateString();
 });
