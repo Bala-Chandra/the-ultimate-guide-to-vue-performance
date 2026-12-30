@@ -2,7 +2,7 @@
 
 </script>
 <template>
-    <h1 class="text-3xl mb-[2000px]">Images End</h1>
+    <h1 class="text-3xl mb-[20px]">Images End</h1>
 
     <!--For above the fold use fetchpriority="high"-->
 
