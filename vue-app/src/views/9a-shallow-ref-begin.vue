@@ -1,4 +1,23 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const user = ref({
+  name: 'John Doe',
+  age: 30,
+  email: 'john.doe@example.com',
+  address: {
+    street: '123 Main St',
+    city: 'Anytown',
+    state: 'CA',
+    zip: '12345',
+  },
+  hobbies: ['reading', 'traveling', 'cooking'],
+  bio: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+})
+</script>
+
+
 <template>
-    <p>Vue code does not differ from Nuxt code for this lesson.</p>
-    <p>View the code in the Nuxt app to follow along with the video.</p>
+  <input v-model="user.name" placeholder="Name" class="border p-2 mb-2 w-full" />
+  <pre>{{ user }}</pre>
 </template>
