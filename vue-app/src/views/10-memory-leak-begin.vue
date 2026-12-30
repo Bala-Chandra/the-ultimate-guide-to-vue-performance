@@ -1,7 +1,14 @@
+<script setup lang="ts">
+import { ref } from 'vue';
+import MemoryLeakExample from '@/components/MemoryLeakExampleComponent.vue';
+const show = ref(false);
+</script>
 <template>
     <div>
-        <h1 class="text-3xl mb-3">Memory Leaks Begin</h1>
-        <p>Vue code does not differ from Nuxt code for this lesson.</p>
-        <p>View the code in the Nuxt app to follow along with the video.</p>
+        <h1 class="text-3xl mb-3">Memory Leak Begin</h1>
+        <button class="btn" @click="show = !show">
+            {{ show ? 'Hide' : 'Show' }}
+        </button>
+        <MemoryLeakExample v-if="show" />
     </div>
 </template>
