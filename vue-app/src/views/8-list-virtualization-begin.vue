@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import UserListItem from "@/components/UserListItem.vue";
 import users from "@/users.json";
 import { ref } from 'vue';
 

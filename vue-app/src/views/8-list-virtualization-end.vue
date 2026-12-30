@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import UserListItem from "@/components/UserListItem.vue";
 import usersData from "@/users.json";
 import { ref } from 'vue';
 import { useVirtualList } from '@vueuse/core';
@@ -14,7 +15,7 @@ interface User {
 }
 
 
-const users = ref<User[]>(usersData)
+const users = ref<User[]>(usersData as User[])
 const {
     list: userList,
     containerProps,
