@@ -6,7 +6,9 @@ import { routes } from '@/router';
     <ul class="menu bg-base-200 min-h-full w-80 p-4">
         <!-- Sidebar content here -->
         <li v-for="link in routes" :key="link.path">
-            <RouterLink :to="link.path">{{ link.name }}</RouterLink>
+            <RouterLink :to="link.path"
+            exact-active-class="bg-gray-200 text-gray-900 font-medium"
+            >{{ link.name }}</RouterLink>
         </li>
     </ul>
 </template>

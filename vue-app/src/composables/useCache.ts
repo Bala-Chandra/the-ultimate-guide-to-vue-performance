@@ -1,50 +1,54 @@
-import { ref } from 'vue';
-
-interface CacheEntry {
-    value: any;
+interface CacheEntry<T> {
+    value: T;
     expiration: number;
 }
 
-const cache = ref(new Map<string, CacheEntry>());
+const cache = new Map<string, CacheEntry<unknown>>();
+
+const TEN_MINUTES = 1000 * 60 * 10;
 
 export function useCache() {
 
-    const TEN_MINUTES = 1000 * 60 * 10;
-    function setItem(key: string, value: any, ttl: number = TEN_MINUTES) {
-        const expiration = Date.now() + ttl;
-        cache.value.set(key, { value, expiration });
+    function setItem<T>(
+        key: string,
+        value: T,
+        ttl: number = TEN_MINUTES
+    ): void {
+        cache.set(key, {
+            value,
+            expiration: Date.now() + ttl
+        });
     }
 
-    function getItem(key: string) {
-        const entry = cache.value.get(key);
-        if (entry) {
-            if (Date.now() < entry.expiration) {
-                return entry.value;
-            } else {
-                cache.value.delete(key);
-            }
+    function getValidEntry(key: string) {
+        const entry = cache.get(key);
+
+        if (!entry) return undefined;
+
+        if (Date.now() >= entry.expiration) {
+            cache.delete(key);
+            return undefined;
         }
-        return null;
+
+        return entry;
     }
 
-    function removeItem(key: string) {
-        cache.value.delete(key);
+    function getItem<T>(key: string): T | undefined {
+        const entry = getValidEntry(key);
+
+        return entry?.value as T | undefined;
     }
 
-    function hasItem(key: string) {
-        const entry = cache.value.get(key);
-        if (entry) {
-            if (Date.now() < entry.expiration) {
-                return true;
-            } else {
-                cache.value.delete(key);
-            }
-        }
-        return false;
+    function hasItem(key: string): boolean {
+        return getValidEntry(key) !== undefined;
     }
 
-    function clearCache() {
-        cache.value.clear();
+    function removeItem(key: string): void {
+        cache.delete(key);
+    }
+
+    function clearCache(): void {
+        cache.clear();
     }
 
     return {

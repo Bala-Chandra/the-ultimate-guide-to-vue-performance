@@ -2,6 +2,12 @@
 import { computed, ref, watch } from 'vue'
 
 const count = ref(0)
+//const isEven = computed(() => count.value % 2 === 0);
+
+// const isEven = computed(() => ({
+//   data: count.value % 2 === 0
+// }))
+
 const isEven = computed<{ data: boolean }>((oldValue) => {
     const obj = {
         data: count.value % 2 === 0
