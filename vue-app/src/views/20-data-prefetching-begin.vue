@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { RouterLink } from 'vue-router';
 import { useFetch } from '@/composables/useFetch';
 
 // whoops, this Joke interface was from the last lesson

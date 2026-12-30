@@ -1,5 +1,19 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const sweet = ref(true)
+</script>
 <template>
     <h1 class="text-3xl mb-3">v-once End</h1>
-    <p>Vue code does not differ from Nuxt code for this lesson.</p>
-    <p>View the code in the Nuxt app to follow along with the video.</p>
+    <label class="label">
+        <input class="checkbox" type="checkbox" v-model="sweet">
+    </label>
+
+    <div id="div-1">
+        <p>Is Sweet? {{ sweet ? 'Yes' : 'No' }}</p>
+    </div>
+
+    <div id="div-2" v-once>
+        <p>Is Sweet? {{ sweet ? 'Yes' : 'No' }}</p>
+    </div>
 </template>
