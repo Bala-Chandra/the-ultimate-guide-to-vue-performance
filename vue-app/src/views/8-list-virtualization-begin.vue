@@ -1,9 +1,23 @@
 <script setup lang="ts">
 import UserListItem from "@/components/UserListItem.vue";
-import users from "@/users.json";
+import usersData from "@/users.json";
 import { ref } from 'vue';
 
-const allUsers = ref(users.slice(0, 50000));
+
+interface User {
+  id: string
+  firstName: string
+  lastName: string
+  email: string
+  avatar: string
+  birthdate: string
+  registeredAt: string
+}
+
+
+const users = ref<User[]>(usersData as User[])
+
+const allUsers = ref<User[]>(users.value.slice(0, 50000));
 // const allUsers = ref(users);
 </script>
 
