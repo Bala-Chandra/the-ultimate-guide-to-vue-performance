@@ -1,16 +1,16 @@
 <script setup lang="ts">
 import { ref, h, defineAsyncComponent } from 'vue';
-const CodeSplitExampleComponent = defineAsyncComponent(() =>
-    import('@/components/CodeSplitExampleComponent.vue')
-)
+// const CodeSplitExampleComponent = defineAsyncComponent(() =>
+//     import('@/components/CodeSplitExampleComponent.vue')
+// )
 
-// const CodeSplitExampleComponent = defineAsyncComponent({
-//     loader: () => import('@/components/CodeSplitExampleComponent.vue'),
-//     loadingComponent: h('div', 'Loading...') /* shows while loading */,
-//     errorComponent: h('div', 'Error!') /* shows if there's an error */,
-//     delay: 1000 /* delay in ms before showing loading component */,
-//     timeout: 3000 /* timeout after this many ms */,
-// })
+const CodeSplitExampleComponent = defineAsyncComponent({
+    loader: () => import('@/components/CodeSplitExampleComponent.vue'),
+    loadingComponent: h('div', 'Loading...') /* shows while loading */,
+    errorComponent: h('div', 'Error!') /* shows if there's an error */,
+    delay: 1000 /* delay in ms before showing loading component */,
+    timeout: 3000 /* timeout after this many ms */,
+})
 
 const show = ref(false);
 
