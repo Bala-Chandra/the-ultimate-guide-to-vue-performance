@@ -1,7 +1,56 @@
+<script setup lang="ts">
+import usersData from "@/users.json";
+import { ref, onMounted } from 'vue';
+console.time("unnecessary-abstractions-end");
+
+interface User {
+  id: string
+  firstName: string
+  lastName: string
+  email: string
+  avatar: string
+  birthdate: string
+  registeredAt: string
+}
+
+
+const allUsers = ref<User[]>(usersData as User[]).value.slice(0, 1000);
+
+const birthdateFormatted = ((birthdate: string) => {
+    return new Date(birthdate).toLocaleDateString();
+});
+
+onMounted(() => {
+    console.timeEnd("unnecessary-abstractions-end");
+})
+</script>
+
 <template>
     <div>
         <h1 class="text-3xl mb-3">Unnecessary Abstractions End</h1>
-        <p>Vue code does not differ from Nuxt code for this lesson.</p>
-        <p>View the code in the Nuxt app to follow along with the video.</p>
+        <h1 class="mb-4 text-3xl font-bold">
+            User List ({{ allUsers.length }} users)
+        </h1>
+        <div>
+            <ul>
+                <div v-for="user in allUsers" :key="user.id" class="p-4 my-2 shadow-xl card card-side bg-base-100">
+                    <figure class="w-14">
+                        <img :src="user.avatar" :alt="user.firstName" class="w-12 h-12 rounded-full" loading="lazy" />
+                    </figure>
+                    <div class="flex-row items-center justify-between p-4 card-body">
+                        <div>
+                            <h2 class="card-title">{{ user.firstName }} {{ user.lastName }}</h2>
+                            <p class="text-sm">{{ user.email }}</p>
+                        </div>
+                        <div class="flex flex-col items-end">
+                            <div class="mb-2 badge badge-primary text-xs">
+                                <span class="birthday-icon mr-1" aria-hidden="true"></span>
+                                {{ birthdateFormatted(user.birthdate) }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </ul>
+        </div>
     </div>
 </template>

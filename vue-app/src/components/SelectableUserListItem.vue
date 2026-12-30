@@ -28,7 +28,7 @@ const birthdateFormatted = computed(() => {
             </div>
             <div class="flex flex-col items-end">
                 <div class="mb-2 badge badge-primary text-xs">
-                    <Icon name="mingcute:birthday-2-fill" class="mr-1" />
+                    <span class="birthday-icon mr-1" aria-hidden="true"></span>
                     {{ birthdateFormatted }}
                     {{ console.log("SelectableUserListItem rendered") }}
                 </div>
