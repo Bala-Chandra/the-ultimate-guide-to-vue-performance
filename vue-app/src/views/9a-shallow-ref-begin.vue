@@ -18,6 +18,7 @@ const user = ref({
 
 
 <template>
-  <input v-model="user.name" placeholder="Name" class="border p-2 mb-2 w-full" />
+  <input :value="user.name" placeholder="Name" class="border p-2 mb-2 w-full rounded" />
+  />
   <pre>{{ user }}</pre>
 </template>
